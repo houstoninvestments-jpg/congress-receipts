@@ -92,7 +92,7 @@ export function page(o: { title: string; description: string; body: string; root
 <meta name="description" content="${esc(o.description)}">
 ${o.canonical ? `<link rel="canonical" href="${esc(o.canonical)}">` : ""}
 <meta property="og:site_name" content="Congress Receipts">
-<meta property="og:title" content="${esc(o.title)}">
+<meta property="og:image" content="https://congressreceipts.pages.dev/social-v1.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="Congress Receipts"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://congressreceipts.pages.dev/social-v1.png"><meta name="twitter:image:alt" content="Congress Receipts"><meta property="og:title" content="${esc(o.title)}">
 <meta property="og:description" content="${esc(o.description)}">
 <link rel="icon" href="${o.root}favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#0B0B0C">

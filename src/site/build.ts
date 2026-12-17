@@ -116,6 +116,7 @@ export async function buildSite(opts: { dryRun?: boolean; dir?: string } = {}) {
   add("terms/index.html", termsPage(c, "../"));
   for (const r of eps) add(`receipt/${r.slug}/index.html`, receiptPage(r, "../../", r.youtubeId ? `https://www.youtube.com/shorts/${r.youtubeId}` : undefined));
   add("404.html", page({ title: "Not found | Congress Receipts", description: "Page not found.", body: `<h1>Not found</h1><p><a href="/">Go to today's receipt</a></p>`, root: "/" }));
+  copyFileSync(path("src/site/social-v1.png"), join(dir, "social-v1.png"));
   out(dir, "robots.txt", `User-agent: *\nAllow: /\nDisallow: /auth/\n`);
   out(dir, ".nojekyll", "");
   return { dir, pages };
