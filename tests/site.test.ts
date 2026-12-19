@@ -24,6 +24,18 @@ beforeAll(async () => {
 });
 
 describe("website", () => {
+  it("lists every public canonical URL in the sitemap and preserves the auth exclusion", () => {
+    const map = html("sitemap.xml");
+    const locations = Array.from(map.matchAll(/<loc>([^<]+)<\/loc>/g), (match) => match[1]);
+    const expected = pages.filter((p) => p !== "404.html")
+      .map((p) => html(p).match(/<link rel="canonical" href="([^"]+)"/)?.[1]);
+    expect(locations.sort()).toEqual(expected.sort());
+    expect(new Set(locations).size).toBe(locations.length);
+    expect(map).toContain('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">');
+    expect(html("robots.txt")).toContain("Disallow: /auth/");
+    const home = html("index.html").match(/<link rel="canonical" href="([^"]+)"/)![1];
+    expect(html("robots.txt")).toContain("Sitemap: " + home + "sitemap.xml");
+  });
   it("has home, all receipts, scoreboard, one page per receipt, privacy and terms", () => {
     for (const p of ["index.html", "receipts/index.html", "scoreboard/index.html", "privacy/index.html", "terms/index.html", "receipt/001-test/index.html", "receipt/002-test/index.html"]) expect(pages).toContain(p);
   });
